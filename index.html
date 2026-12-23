@@ -1540,7 +1540,7 @@ const NETV = '2.3';
 /* ===== DOĞRUDAN BAĞLANTI (Claude dışında): cihazlar WebRTC ile birbirine bağlanır, oda koduyla buluşur =====
    NET'in beklediği "room" arayüzünü taklit eder: presence / peers / onPeers / connected */
 /* küçük MQTT 3.1.1 istemcisi: doğrudan bağlantı kurulamazsa mesajlar herkese açık aktarma sunucusundan geçer */
-const RLY = window.KT_RELAY || ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const RLY = window.KT_RELAY || ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 class Mq {
   constructor(url, sub, will, on, up) { Object.assign(this, { url, sub, will, on, up, ok: false, dead: false, n: 0 }); this.go(); }
   static str(t) { const b = new TextEncoder().encode(t); return [b.length >> 8, b.length & 255, ...b]; }
